@@ -1,0 +1,29 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2025-10-14 13:25:29.109340",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letterhead": null,
+ "modified": "2025-10-15 15:49:56.685845",
+ "modified_by": "Administrator",
+ "module": "Billing Suite",
+ "name": "Item Sales Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT\n    bi.item,\n    bi.item_name,\n    bi.category,\n    SUM(bi.qty)                 AS total_qty,\n    SUM(bi.amount)              AS total_amount,\n    SUM(bi.row_tax)             AS total_tax,\n    SUM(bi.amount + bi.row_tax) AS total_line_total,\n    COUNT(DISTINCT b.name)      AS invoice_count\nFROM `tabBilling Item` bi\nJOIN `tabBilling` b ON b.name = bi.parent AND b.docstatus = 1\nWHERE\n    (%(from_date)s IS NULL OR b.posting_date >= %(from_date)s)\n    AND (%(to_date)s   IS NULL OR b.posting_date <= %(to_date)s)\n    AND (\n        %(item)s IS NULL OR %(item)s = '' OR bi.item = %(item)s\n    )\nGROUP BY bi.item, bi.item_name, bi.category\nORDER BY total_amount DESC",
+ "ref_doctype": "Billing",
+ "report_name": "Item Sales Report",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "timeout": 0
+}
